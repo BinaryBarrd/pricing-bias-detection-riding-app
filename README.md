@@ -1,1 +1,2 @@
-## Summer Research Internship
+# Summer Research Internship
+Alorithmic Pricing Bias
