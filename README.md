@@ -1,1 +1,1 @@
-# IIT-BHU-Research-Internship-2025
+## Summer Research Internship
