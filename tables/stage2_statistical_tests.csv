@@ -1,0 +1,5 @@
+,p_value
+wilcoxon_p,0.1294
+sign_test_p,0.6778
+kruskal_wallis_p,0.521197
+chi2_hour_p,0.1427
