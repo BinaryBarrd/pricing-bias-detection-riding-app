@@ -1,0 +1,210 @@
+{
+  "data": {
+    "n_quotes": 600,
+    "n_routes": 100,
+    "label_consistent": true,
+    "dist_km_range": [
+      0.7,
+      26.0
+    ],
+    "hours": [
+      12,
+      13,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "descriptive": {
+    "n_divergent": 58,
+    "n_convergent": 42,
+    "all_quotes_are_ranges": true,
+    "mean_range_width_rs": 130.2,
+    "mean_range_width_pct": 39.2,
+    "gap_rs": {
+      "median": 50.0,
+      "mean": 84.5,
+      "max": 353.0,
+      "over_50": 29,
+      "over_100": 22
+    },
+    "gap_pct_of_cheapest": {
+      "median": 14.8,
+      "mean": 39.1
+    },
+    "routes_within_ios_disagree": 48,
+    "routes_within_android_disagree": 44
+  },
+  "tests": {
+    "os": {
+      "test": "Wilcoxon signed-rank, route-paired",
+      "mean_ios_minus_android_rs": -5.97,
+      "p": 0.1294,
+      "sign_test_split_routes": {
+        "ios_higher": 24,
+        "android_higher": 28,
+        "p": 0.6778
+      }
+    },
+    "accounts": {
+      "test": "Friedman, blocked by route",
+      "p": 3.95e-08,
+      "kendall_w": 0.0857,
+      "p_without_iOS_2": 7.1e-05,
+      "mean_dev_from_route_mean_rs": {
+        "iOS_1": 10.31,
+        "iOS_2": -26.88,
+        "iOS_3": 7.61,
+        "And_1": 5.45,
+        "And_2": 11.72,
+        "And_3": -8.21
+      },
+      "n_pairs_significant_holm": 10
+    },
+    "hour": {
+      "test": "chi-square with permutation p",
+      "p_chi2": 0.1427,
+      "p_permutation": 0.1336,
+      "split_rate_by_hour": {
+        "12": 0.29,
+        "13": 0.33,
+        "15": 1.0,
+        "16": 0.78,
+        "17": 0.63,
+        "18": 0.54,
+        "19": 0.56
+      }
+    }
+  },
+  "regressions": {
+    "os_model": {
+      "ios_coef_rs": -5.97,
+      "p": 0.0326,
+      "ios_effect_pct": -1.76
+    },
+    "account_model": {
+      "joint_p": 0.0002634027,
+      "coef_vs_And_1": {
+        "And_2": {
+          "rs": 6.27,
+          "p": 0.0722
+        },
+        "And_3": {
+          "rs": -13.66,
+          "p": 0.0023
+        },
+        "iOS_1": {
+          "rs": 4.86,
+          "p": 0.0436
+        },
+        "iOS_2": {
+          "rs": -32.32,
+          "p": 0.0001
+        },
+        "iOS_3": {
+          "rs": 2.17,
+          "p": 0.4501
+        }
+      }
+    }
+  },
+  "main_result": {
+    "description": "Effect of being a split route on each quote, controlling log distance and hour (HC3 SE), bootstrap 95% CI over routes (2000 resamples)",
+    "minq": {
+      "effect_pct": 3.3,
+      "ci95": [
+        -10.2,
+        18.2
+      ],
+      "p": 0.644
+    },
+    "mid": {
+      "effect_pct": 26.1,
+      "ci95": [
+        8.8,
+        44.7
+      ],
+      "p": 0.0017
+    },
+    "maxq": {
+      "effect_pct": 36.7,
+      "ci95": [
+        17.8,
+        56.9
+      ],
+      "p": 0.0
+    },
+    "cheapest_count": {
+      "iOS_1": 12,
+      "iOS_2": 29,
+      "iOS_3": 6,
+      "And_1": 5,
+      "And_2": 4,
+      "And_3": 2
+    },
+    "highest_count": {
+      "iOS_1": 32,
+      "iOS_2": 6,
+      "iOS_3": 10,
+      "And_1": 2,
+      "And_2": 5,
+      "And_3": 3
+    }
+  },
+  "ml": {
+    "with range width (leaks)": {
+      "features": [
+        "dist",
+        "hour",
+        "ios",
+        "acc_code",
+        "D",
+        "width"
+      ],
+      "r2_random_kfold": 0.9949,
+      "r2_grouped_by_route": 0.9365
+    },
+    "without range width": {
+      "features": [
+        "dist",
+        "hour",
+        "ios",
+        "acc_code",
+        "D"
+      ],
+      "r2_random_kfold": 0.7597,
+      "r2_grouped_by_route": 0.2926
+    },
+    "shap_mean_abs_rs": {
+      "dist": 129.48,
+      "hour": 40.38,
+      "D": 27.91,
+      "acc_code": 10.85,
+      "ios": 1.08
+    },
+    "shap_split_route_direction_rs": 56.87
+  },
+  "range_width": {
+    "spearman_width_vs_fare": 0.946,
+    "rel_width_pct": {
+      "split": 39.44,
+      "other": 38.79
+    },
+    "mannwhitney_p": 0.6983,
+    "split_effect_pct_controlling_fare": 10.4,
+    "p": 0.1303
+  },
+  "outliers": {
+    "n": 6,
+    "routes": [
+      31,
+      18,
+      17,
+      20,
+      15,
+      21
+    ]
+  }
+}
