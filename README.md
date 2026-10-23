@@ -9,19 +9,24 @@ Immediately we understood, something isn't going right. The very next day after 
 
 ## The Audit
 
-A field audit of quote-stage pricing on Ola. The same trip was quoted at the same moment on 6 real accounts (3 iOS, 3 Android) across 100 routes in Varanasi: 600 quotes in total.
+A field audit of quote-stage pricing on Ola. The same trip was quoted at about the same moment on 6 real accounts (3 iOS, 3 Android) across 100 routes in Varanasi, 17–19 June 2025: 600 quotes in total.
 
-**Main result:** on 58 of 100 routes the quotes split. When they split, the cheapest quote is normal, but the highest is about 37% above comparable routes (95% CI +18% to +57%). Accounts are priced differently for the same trip; OS is not the reason.
+The question it tests: do ride-hailing apps charge iPhone users more? In January 2025, India's Central Consumer Protection Authority [issued notices to Ola and Uber](https://www.etvbharat.com/en/!business/ccpa-issues-notices-to-ola-uber-for-alleged-unfair-pricing-practices-joshi-enn25012303276) over this allegation.
 
-See **[FINDINGS.md](FINDINGS.md)** for all results, limits, and what changed from the first analysis.
+**Main results:**
+- **No iPhone premium.** iPhone quotes averaged 1.1% *lower* than Android (95% CI −2.2% to 0.0%).
+- **Two-phone comparisons contradict each other.** Of the 9 possible iPhone–Android pairs, 3 say iPhone users pay more, 3 say Android users pay more, and 3 find no difference, on the same trips at the same moments.
+- **Quotes for the same trip often differ** (58 of 100 routes), usually by a few percent. Large gaps happened almost only on the first day, mostly involving one account.
 
-![Main result](figures/fig4_main_result_min_vs_max.png)
+See **[FINDINGS.md](FINDINGS.md)** for all results, what we can't claim, and which earlier claims were dropped.
+
+![How often quotes split](figures/fig1_divergence_overview.png)
 
 ## Repository
 
 ```
 data/observations.xlsx     raw quotes (100 routes x 6 accounts)
-src/pipeline.py            full analysis, stages 0-8
+src/pipeline.py            analysis, stages 0-8 (day-by-day and phone-pair checks to be added)
 figures/                   all figures (PNG + PDF)
 tables/                    regression output, pairwise tests, route-level data, outlier routes
 results/results.json       every reported number
@@ -44,7 +49,7 @@ It runs in about a minute and rewrites `figures/`, `tables/` and `results/`. The
 |---|---|
 | fig1_divergence_overview | How often prices split, and that splits happen within each OS |
 | fig2_gap_magnitude | Size of the split on split routes |
-| fig3_account_effect | Each account's price vs the route average |
-| fig4_main_result_min_vs_max | Cheapest vs highest quote on split and non-split routes (main figure) |
+| fig3_account_effect | Each account's price vs the route average (pools all days; superseded) |
+| fig4_main_result_min_vs_max | Cheapest vs highest quote on split and non-split routes (pools all days; superseded) |
 | fig5_shap_importance | ML feature importance (range width excluded) |
 | fig6_range_width | Range width scales with fare level |
