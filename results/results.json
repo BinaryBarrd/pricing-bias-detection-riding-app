@@ -3,208 +3,315 @@
     "n_quotes": 600,
     "n_routes": 100,
     "label_consistent": true,
+    "routes_per_day": {
+      "17 Jun": 35,
+      "18 Jun": 49,
+      "19 Jun": 16
+    },
     "dist_km_range": [
       0.7,
       26.0
-    ],
-    "hours": [
-      12,
-      13,
-      15,
-      16,
-      17,
-      18,
-      19
     ]
   },
-  "descriptive": {
-    "n_divergent": 58,
-    "n_convergent": 42,
-    "all_quotes_are_ranges": true,
-    "mean_range_width_rs": 130.2,
-    "mean_range_width_pct": 39.2,
-    "gap_rs": {
-      "median": 50.0,
-      "mean": 84.5,
-      "max": 353.0,
-      "over_50": 29,
-      "over_100": 22
-    },
-    "gap_pct_of_cheapest": {
-      "median": 14.8,
-      "mean": 39.1
-    },
-    "routes_within_ios_disagree": 48,
-    "routes_within_android_disagree": 44
-  },
-  "tests": {
-    "os": {
-      "test": "Wilcoxon signed-rank, route-paired",
-      "mean_ios_minus_android_rs": -5.97,
-      "p": 0.1294,
-      "sign_test_split_routes": {
-        "ios_higher": 24,
-        "android_higher": 28,
-        "p": 0.6778
-      }
-    },
-    "accounts": {
-      "test": "Friedman, blocked by route",
-      "p": 3.95e-08,
-      "kendall_w": 0.0857,
-      "p_without_iOS_2": 7.1e-05,
-      "mean_dev_from_route_mean_rs": {
-        "iOS_1": 10.31,
-        "iOS_2": -26.88,
-        "iOS_3": 7.61,
-        "And_1": 5.45,
-        "And_2": 11.72,
-        "And_3": -8.21
+  "splits": {
+    "by_day": {
+      "17 Jun": {
+        "routes": 35,
+        "split_routes": 25,
+        "split_rate": 0.714,
+        "median_gap_pct": 54.9,
+        "mean_gap_pct": 75.8,
+        "max_gap_rs": 309.5
       },
-      "n_pairs_significant_holm": 10
-    },
-    "hour": {
-      "test": "chi-square with permutation p",
-      "p_chi2": 0.1427,
-      "p_permutation": 0.1336,
-      "split_rate_by_hour": {
-        "12": 0.29,
-        "13": 0.33,
-        "15": 1.0,
-        "16": 0.78,
-        "17": 0.63,
-        "18": 0.54,
-        "19": 0.56
+      "18 Jun": {
+        "routes": 49,
+        "split_routes": 28,
+        "split_rate": 0.571,
+        "median_gap_pct": 4.1,
+        "mean_gap_pct": 11.1,
+        "max_gap_rs": 353.0
+      },
+      "19 Jun": {
+        "routes": 16,
+        "split_routes": 5,
+        "split_rate": 0.312,
+        "median_gap_pct": 1.3,
+        "mean_gap_pct": 12.6,
+        "max_gap_rs": 117.0
+      },
+      "All": {
+        "routes": 100,
+        "split_routes": 58,
+        "split_rate": 0.58,
+        "median_gap_pct": 14.8,
+        "mean_gap_pct": 39.1,
+        "max_gap_rs": 353.0
       }
-    }
-  },
-  "regressions": {
-    "os_model": {
-      "ios_coef_rs": -5.97,
-      "p": 0.0326,
-      "ios_effect_pct": -1.76
     },
-    "account_model": {
-      "joint_p": 0.0002634027,
-      "coef_vs_And_1": {
-        "And_2": {
-          "rs": 6.27,
-          "p": 0.0722
-        },
-        "And_3": {
-          "rs": -13.66,
-          "p": 0.0023
-        },
-        "iOS_1": {
-          "rs": 4.86,
-          "p": 0.0436
-        },
-        "iOS_2": {
-          "rs": -32.32,
-          "p": 0.0001
-        },
-        "iOS_3": {
-          "rs": 2.17,
-          "p": 0.4501
-        }
+    "routes_ios_phones_disagree": 48,
+    "routes_android_phones_disagree": 44,
+    "all_quotes_are_ranges": true,
+    "mean_range_width_rs": 130.2
+  },
+  "iphone_vs_android": {
+    "method": "Route-level ratio of the mean iPhone quote to the mean Android quote; bootstrap 95% CI over routes (10000 resamples); Wilcoxon signed-rank test",
+    "results": [
+      {
+        "days": "All",
+        "routes": 100,
+        "ios_vs_android_pct": -1.13,
+        "ci95_low": -2.28,
+        "ci95_high": -0.05,
+        "wilcoxon_p": 0.1294
+      },
+      {
+        "days": "17 Jun",
+        "routes": 35,
+        "ios_vs_android_pct": -4.07,
+        "ci95_low": -6.33,
+        "ci95_high": -1.98,
+        "wilcoxon_p": 0.0027
+      },
+      {
+        "days": "18 Jun",
+        "routes": 49,
+        "ios_vs_android_pct": 0.34,
+        "ci95_low": -0.79,
+        "ci95_high": 1.61,
+        "wilcoxon_p": 0.3818
+      },
+      {
+        "days": "19 Jun",
+        "routes": 16,
+        "ios_vs_android_pct": 0.95,
+        "ci95_low": -0.31,
+        "ci95_high": 3.22,
+        "wilcoxon_p": 0.6858
       }
+    ],
+    "split_routes_direction": {
+      "iphone_higher": 24,
+      "android_higher": 28,
+      "sign_test_p": 0.6778
     }
   },
-  "main_result": {
-    "description": "Effect of being a split route on each quote, controlling log distance and hour (HC3 SE), bootstrap 95% CI over routes (2000 resamples)",
-    "minq": {
-      "effect_pct": 3.3,
-      "ci95": [
-        -10.2,
-        18.2
-      ],
-      "p": 0.644
+  "phone_pairs": {
+    "method": "Each iPhone account vs each Android account on the same 100 routes; Wilcoxon signed-rank test (p < 0.05); bootstrap 95% CI of the mean difference",
+    "verdict_counts": {
+      "iPhone pays more": 3,
+      "No difference": 3,
+      "Android pays more": 3
     },
-    "mid": {
-      "effect_pct": 26.1,
-      "ci95": [
-        8.8,
-        44.7
-      ],
-      "p": 0.0017
-    },
-    "maxq": {
-      "effect_pct": 36.7,
-      "ci95": [
-        17.8,
-        56.9
-      ],
-      "p": 0.0
-    },
-    "cheapest_count": {
-      "iOS_1": 12,
-      "iOS_2": 29,
-      "iOS_3": 6,
-      "And_1": 5,
-      "And_2": 4,
-      "And_3": 2
-    },
-    "highest_count": {
-      "iOS_1": 32,
-      "iOS_2": 6,
-      "iOS_3": 10,
-      "And_1": 2,
-      "And_2": 5,
-      "And_3": 3
-    }
+    "pairs": [
+      {
+        "iphone": "iOS_1",
+        "android": "And_1",
+        "mean_diff_rs": 4.87,
+        "ci95_low": 1.2,
+        "ci95_high": 9.62,
+        "iphone_dearer_routes": 20,
+        "android_dearer_routes": 6,
+        "wilcoxon_p": 0.0071,
+        "verdict": "iPhone pays more"
+      },
+      {
+        "iphone": "iOS_1",
+        "android": "And_2",
+        "mean_diff_rs": -1.41,
+        "ci95_low": -7.91,
+        "ci95_high": 3.31,
+        "iphone_dearer_routes": 20,
+        "android_dearer_routes": 12,
+        "wilcoxon_p": 0.8958,
+        "verdict": "No difference"
+      },
+      {
+        "iphone": "iOS_1",
+        "android": "And_3",
+        "mean_diff_rs": 18.52,
+        "ci95_low": 10.5,
+        "ci95_high": 27.24,
+        "iphone_dearer_routes": 30,
+        "android_dearer_routes": 7,
+        "wilcoxon_p": 0.0,
+        "verdict": "iPhone pays more"
+      },
+      {
+        "iphone": "iOS_2",
+        "android": "And_1",
+        "mean_diff_rs": -32.32,
+        "ci95_low": -47.71,
+        "ci95_high": -18.0,
+        "iphone_dearer_routes": 9,
+        "android_dearer_routes": 29,
+        "wilcoxon_p": 0.0,
+        "verdict": "Android pays more"
+      },
+      {
+        "iphone": "iOS_2",
+        "android": "And_2",
+        "mean_diff_rs": -38.59,
+        "ci95_low": -54.95,
+        "ci95_high": -24.21,
+        "iphone_dearer_routes": 13,
+        "android_dearer_routes": 33,
+        "wilcoxon_p": 0.0,
+        "verdict": "Android pays more"
+      },
+      {
+        "iphone": "iOS_2",
+        "android": "And_3",
+        "mean_diff_rs": -18.66,
+        "ci95_low": -29.41,
+        "ci95_high": -9.2,
+        "iphone_dearer_routes": 8,
+        "android_dearer_routes": 20,
+        "wilcoxon_p": 0.0011,
+        "verdict": "Android pays more"
+      },
+      {
+        "iphone": "iOS_3",
+        "android": "And_1",
+        "mean_diff_rs": 2.17,
+        "ci95_low": -2.74,
+        "ci95_high": 7.58,
+        "iphone_dearer_routes": 19,
+        "android_dearer_routes": 11,
+        "wilcoxon_p": 0.1306,
+        "verdict": "No difference"
+      },
+      {
+        "iphone": "iOS_3",
+        "android": "And_2",
+        "mean_diff_rs": -4.11,
+        "ci95_low": -13.46,
+        "ci95_high": 2.78,
+        "iphone_dearer_routes": 17,
+        "android_dearer_routes": 11,
+        "wilcoxon_p": 0.9546,
+        "verdict": "No difference"
+      },
+      {
+        "iphone": "iOS_3",
+        "android": "And_3",
+        "mean_diff_rs": 15.82,
+        "ci95_low": 6.86,
+        "ci95_high": 24.97,
+        "iphone_dearer_routes": 31,
+        "android_dearer_routes": 11,
+        "wilcoxon_p": 0.0003,
+        "verdict": "iPhone pays more"
+      }
+    ]
   },
-  "ml": {
-    "with range width (leaks)": {
-      "features": [
-        "dist",
-        "hour",
-        "ios",
-        "acc_code",
-        "D",
-        "width"
-      ],
-      "r2_random_kfold": 0.9949,
-      "r2_grouped_by_route": 0.9365
-    },
-    "without range width": {
-      "features": [
-        "dist",
-        "hour",
-        "ios",
-        "acc_code",
-        "D"
-      ],
-      "r2_random_kfold": 0.7597,
-      "r2_grouped_by_route": 0.2926
-    },
-    "shap_mean_abs_rs": {
-      "dist": 129.48,
-      "hour": 40.38,
-      "D": 27.91,
-      "acc_code": 10.85,
-      "ios": 1.08
-    },
-    "shap_split_route_direction_rs": 56.87
+  "accounts_by_day": {
+    "method": "Friedman test across the 6 accounts, routes as blocks; mean deviation from the route average (Rs)",
+    "results": [
+      {
+        "days": "All",
+        "routes": 100,
+        "friedman_p": 3.95e-08,
+        "iOS_1_dev_rs": 10.3,
+        "iOS_2_dev_rs": -26.9,
+        "iOS_3_dev_rs": 7.6,
+        "And_1_dev_rs": 5.4,
+        "And_2_dev_rs": 11.7,
+        "And_3_dev_rs": -8.2,
+        "iOS_1_cheapest_on_split": 12,
+        "iOS_2_cheapest_on_split": 29,
+        "iOS_3_cheapest_on_split": 6,
+        "And_1_cheapest_on_split": 5,
+        "And_2_cheapest_on_split": 4,
+        "And_3_cheapest_on_split": 2
+      },
+      {
+        "days": "17 Jun",
+        "routes": 35,
+        "friedman_p": 2.93e-16,
+        "iOS_1_dev_rs": 23.8,
+        "iOS_2_dev_rs": -71.4,
+        "iOS_3_dev_rs": 24.9,
+        "And_1_dev_rs": 22.0,
+        "And_2_dev_rs": 23.6,
+        "And_3_dev_rs": -22.9,
+        "iOS_1_cheapest_on_split": 1,
+        "iOS_2_cheapest_on_split": 23,
+        "iOS_3_cheapest_on_split": 1,
+        "And_1_cheapest_on_split": 0,
+        "And_2_cheapest_on_split": 0,
+        "And_3_cheapest_on_split": 0
+      },
+      {
+        "days": "18 Jun",
+        "routes": 49,
+        "friedman_p": 0.422,
+        "iOS_1_dev_rs": 2.1,
+        "iOS_2_dev_rs": -3.4,
+        "iOS_3_dev_rs": -1.9,
+        "And_1_dev_rs": -4.2,
+        "And_2_dev_rs": 7.3,
+        "And_3_dev_rs": 0.1,
+        "iOS_1_cheapest_on_split": 9,
+        "iOS_2_cheapest_on_split": 4,
+        "iOS_3_cheapest_on_split": 5,
+        "And_1_cheapest_on_split": 4,
+        "And_2_cheapest_on_split": 4,
+        "And_3_cheapest_on_split": 2
+      },
+      {
+        "days": "19 Jun",
+        "routes": 16,
+        "friedman_p": 0.606,
+        "iOS_1_dev_rs": 5.9,
+        "iOS_2_dev_rs": -1.3,
+        "iOS_3_dev_rs": -1.1,
+        "And_1_dev_rs": -1.3,
+        "And_2_dev_rs": -0.9,
+        "And_3_dev_rs": -1.3,
+        "iOS_1_cheapest_on_split": 2,
+        "iOS_2_cheapest_on_split": 2,
+        "iOS_3_cheapest_on_split": 0,
+        "And_1_cheapest_on_split": 1,
+        "And_2_cheapest_on_split": 0,
+        "And_3_cheapest_on_split": 0
+      }
+    ]
   },
-  "range_width": {
-    "spearman_width_vs_fare": 0.946,
-    "rel_width_pct": {
-      "split": 39.44,
-      "other": 38.79
-    },
-    "mannwhitney_p": 0.6983,
-    "split_effect_pct_controlling_fare": 10.4,
-    "p": 0.1303
-  },
-  "outliers": {
-    "n": 6,
-    "routes": [
-      31,
-      18,
-      17,
-      20,
-      15,
-      21
+  "quote_levels_by_day": {
+    "method": "OLS of log quote on log distance (+ hour) and a split-route flag, HC3 errors; effect in %",
+    "results": [
+      {
+        "days": "All",
+        "routes": 100,
+        "cheapest_quote_pct": 3.3,
+        "cheapest_quote_p": 0.644,
+        "highest_quote_pct": 36.7,
+        "highest_quote_p": 0.0
+      },
+      {
+        "days": "17 Jun",
+        "routes": 35,
+        "cheapest_quote_pct": 18.6,
+        "cheapest_quote_p": 0.149,
+        "highest_quote_pct": 80.1,
+        "highest_quote_p": 0.0
+      },
+      {
+        "days": "18 Jun",
+        "routes": 49,
+        "cheapest_quote_pct": -8.5,
+        "cheapest_quote_p": 0.4857,
+        "highest_quote_pct": 0.5,
+        "highest_quote_p": 0.9706
+      },
+      {
+        "days": "19 Jun",
+        "routes": 16,
+        "cheapest_quote_pct": 19.0,
+        "cheapest_quote_p": 0.2163,
+        "highest_quote_pct": 31.1,
+        "highest_quote_p": 0.0149
+      }
     ]
   }
 }

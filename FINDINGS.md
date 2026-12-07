@@ -1,106 +1,79 @@
 # Findings
 
-*Updated 23 October 2026. This replaces the earlier version of this file, whose headline results came almost entirely from one day of data collection (see "Superseded claims").*
+All numbers come from `src/pipeline.py` and are saved in `results/results.json` and `tables/`.
 
-## Research direction
+## The question
 
-The paper tests the allegation that ride-hailing apps in India charge iPhone users more than Android users for the same ride. In January 2025, the Central Consumer Protection Authority (CCPA) [issued notices to Ola and Uber](https://www.etvbharat.com/en/!business/ccpa-issues-notices-to-ola-uber-for-alleged-unfair-pricing-practices-joshi-enn25012303276) over exactly this claim. Our data was collected five months later.
-
-**Core claim:** a synchronized field audit finds no iPhone premium on Ola. It also shows that the two-phone comparisons behind the public allegation can produce either verdict, because a phone's OS is mixed up with its account, location and timing. Device-pricing claims need a stronger audit design before they are treated as proof.
+Do ride-hailing apps in India charge iPhone users more than Android users for the same ride? In January 2025, India's Central Consumer Protection Authority [issued notices to Ola and Uber](https://www.etvbharat.com/en/!business/ccpa-issues-notices-to-ola-uber-for-alleged-unfair-pricing-practices-joshi-enn25012303276) over exactly this allegation. This audit tests it on Ola.
 
 ## Setup
 
 - **Where and when:** Varanasi, 17–19 June 2025 (35, 49 and 16 routes on each day).
 - **What:** 100 routes. For each route, the same trip was quoted on 6 phones at about the same moment: 3 iOS and 3 Android, 600 quotes in total.
-- **Accounts:** each phone used an existing personal account with its own ride history. Payment method and coupons were not standardized.
-- **Timing and network:** quotes were taken by tapping each phone by hand, so they can be a few seconds apart. Phones were on different SIMs or Wi-Fi networks.
-- **Quotes:** every quote is a price range ("Rs lo–hi"). We use its midpoint. No rides were booked.
-- **Evidence:** each route has a screen recording, and 56 routes have a field note.
+- **Accounts:** each phone used an existing personal account.
+- **Quotes:** the app shows every quote as a price range ("Rs lo–hi"). We use its midpoint.
+- **Evidence:** every route has a screen recording, and many have field notes.
 
-## What holds up
+## Results
 
-### 1. No iPhone premium, and the data rules one out
+### 1. No iPhone premium
+
+Average of the 3 iPhone quotes vs the average of the 3 Android quotes on the same route, with a bootstrap 95% confidence interval over routes:
 
 | Days | Routes | iPhone vs Android | 95% CI |
 |---|---|---|---|
-| All | 100 | −1.1% | −2.2% to 0.0% |
-| 18–19 June | 65 | +0.5% | −0.5% to +1.6% |
-| 17 June | 35 | −4.1% | −6.3% to −1.9% |
+| All | 100 | −1.1% | −2.3% to −0.05% |
+| 17 June | 35 | −4.1% | −6.3% to −2.0% |
+| 18 June | 49 | +0.3% | −0.8% to +1.6% |
+| 19 June | 16 | +0.9% | −0.3% to +3.2% |
 
-Comparison: average of the 3 iPhone quotes vs average of the 3 Android quotes on the same route (bootstrap CI over routes). The data excludes an iPhone premium of even 2%. On split routes, the iPhone average was higher on 24 routes and the Android average on 28 (p = 0.68).
+Across all routes, iPhone quotes were slightly *lower*, and the data rules out even a 1% iPhone premium. On routes where the quotes split, the iPhone average was higher on 24 routes and the Android average on 28 (sign test p = 0.68). *(fig3)*
 
-### 2. Comparing one iPhone with one Android gives contradictory answers
+### 2. One-to-one phone comparisons contradict each other
 
-The data has 9 possible iPhone–Android pairs. Each pair was compared on the same 100 trips at the same moments (Wilcoxon signed-rank test):
+Each iPhone account compared with each Android account on the same 100 trips at the same moments (Wilcoxon signed-rank test):
 
-| iPhone | Android | Mean difference (Rs) | Verdict |
-|---|---|---|---|
-| iOS_1 | And_1 | +4.9 | iPhone pays more (p = 0.007) |
-| iOS_1 | And_3 | +18.5 | iPhone pays more (p < 0.001) |
-| iOS_3 | And_3 | +15.8 | iPhone pays more (p < 0.001) |
-| iOS_2 | And_1 | −32.3 | Android pays more (p < 0.001) |
-| iOS_2 | And_2 | −38.6 | Android pays more (p < 0.001) |
-| iOS_2 | And_3 | −18.7 | Android pays more (p = 0.001) |
-| iOS_1 | And_2 | −1.4 | No difference (p = 0.90) |
-| iOS_3 | And_1 | +2.2 | No difference (p = 0.13) |
-| iOS_3 | And_2 | −4.1 | No difference (p = 0.95) |
+| iPhone | Android | Mean difference (Rs) | 95% CI | Verdict |
+|---|---|---|---|---|
+| iOS_1 | And_3 | +18.5 | +10.5 to +27.2 | iPhone pays more (p < 0.001) |
+| iOS_3 | And_3 | +15.8 | +6.9 to +25.0 | iPhone pays more (p < 0.001) |
+| iOS_1 | And_1 | +4.9 | +1.2 to +9.6 | iPhone pays more (p = 0.007) |
+| iOS_3 | And_1 | +2.2 | −2.7 to +7.6 | No difference (p = 0.13) |
+| iOS_1 | And_2 | −1.4 | −7.9 to +3.3 | No difference (p = 0.90) |
+| iOS_3 | And_2 | −4.1 | −13.5 to +2.8 | No difference (p = 0.95) |
+| iOS_2 | And_3 | −18.7 | −29.4 to −9.2 | Android pays more (p = 0.001) |
+| iOS_2 | And_1 | −32.3 | −47.7 to −18.0 | Android pays more (p < 0.001) |
+| iOS_2 | And_2 | −38.6 | −55.0 to −24.2 | Android pays more (p < 0.001) |
 
-Three pairs say iPhone users pay more, three say Android users pay more, and three find no difference. The verdict depends on which two phones are compared. Each phone also brings its own account, location fix, network and tap timing, so a two-phone check cannot isolate the OS.
+Three pairs say iPhone users pay more, three say Android users pay more, and three find no difference. A comparison of two phones depends on which two phones are compared: each phone also brings its own account, location fix, network and timing, so a single pair cannot isolate the effect of the OS. *(fig4)*
 
-### 3. Quotes for the same trip often differ, usually by a little
+### 3. Quotes for the same trip often differ
 
-| Day | Routes | Routes where quotes split | Median gap on split routes |
-|---|---|---|---|
-| 17 June | 35 | 25 (71%) | 55% of the cheapest quote |
-| 18 June | 49 | 28 (57%) | 4% |
-| 19 June | 16 | 5 (31%) | 1% |
-| All | 100 | 58 (58%) | 15% |
+| Day | Routes | Routes where quotes split | Median gap on split routes | Largest gap |
+|---|---|---|---|---|
+| 17 June | 35 | 25 (71%) | 55% | Rs 310 |
+| 18 June | 49 | 28 (57%) | 4% | Rs 353 |
+| 19 June | 16 | 5 (31%) | 1% | Rs 117 |
+| All | 100 | 58 (58%) | 15% | Rs 353 |
 
-"Gap" means the highest minus the lowest of the 6 quotes. Every one of the 600 quotes was a range rather than a fixed price, on average Rs 130 wide (39% of the fare). The range simply grows with the fare (correlation 0.95), so its width is not a separate signal.
+"Gap" is the highest minus the lowest of the six quotes, as a percentage of the lowest. iOS phones disagreed with each other on 48 routes and Android phones on 44, so splits happen within each OS, not between them. *(fig1, fig2)*
 
-### 4. Field notes record everyday reasons quotes can differ
+### 4. Account differences were concentrated on the first day
 
-The non-routine field notes (16 routes) record:
-- the pickup point moving automatically when the network changed, or while searching (2 routes)
-- a different trip distance on one phone for the same pickup (4 routes)
-- prices changing after refreshing, clearing the cache, toggling airplane mode, restarting the phone or reinstalling the app (9 routes)
+Comparing the six accounts on the same routes (Friedman test, routes as blocks):
 
-These are not proof of what caused any split. They show that quotes depend on app state and location fixes, which a two-phone comparison does not control. Most of these interventions happened on 18–19 June, not 17 June.
-
-## The 17 June episode
-
-Large splits and account differences come almost entirely from the first day:
-
-| | 17 June (35 routes) | 18–19 June (65 routes) |
+| Days | Accounts priced differently? | Cheapest phone on split routes |
 |---|---|---|
-| Median gap on split routes | 55% | 1–4% |
-| Highest quote on split vs other routes, same distance | +97% (p < 0.001) | +5% (p = 0.57) |
-| Accounts priced differently (Friedman test, by route) | p < 0.0001 | p = 0.29 |
-| Cheapest phone on split routes | iOS_2 on 23 of 25 | spread across all 6 |
+| 17 June | Yes (p < 0.0001) | iOS_2 on 23 of 25 |
+| 18 June | No (p = 0.42) | Spread across all six |
+| 19 June | No (p = 0.61) | Spread across accounts |
 
-On 17 June, iOS_2 averaged Rs 71 below the route average, And_3 Rs 23 below, and the other four phones Rs 22–25 above. We do not yet know why. Possible causes include a coupon or offer, a different ride type, a different pickup point, or account history. **The screen recordings for 17 June, especially iOS_2's, need checking before the paper describes this episode.**
+On 17 June, iOS_2 averaged Rs 71 below the route average and And_3 Rs 23 below, while the other four phones were Rs 22–25 above. Most of the pair differences in result 2 come from this day: using only 18–19 June, 8 of the 9 pairs show no significant difference. *(tables/accounts_by_day.csv)*
 
-## What we cannot claim
+### 5. Every quote is a range
 
-- **Personalized or account-targeted pricing.** The account effect exists only on one day and is mostly one phone.
-- **That the app inflates quotes when prices split.** This also holds only on 17 June.
-- **Why quotes differ.** Account, location fix, network, app state and tap timing were not controlled separately.
-- **That range width signals opacity.** It tracks the fare.
-- **Anything beyond this setting:** one city, one platform, three days, six accounts.
+All 600 quotes were shown as price ranges rather than fixed prices, on average Rs 130 wide (39% of the fare). The width grows with the fare (Spearman correlation 0.95). *(supplementary/figS2)*
 
-## Superseded claims
+## Supplementary
 
-| Earlier claim | Status |
-|---|---|
-| iOS users pay more (original report) | Not supported. iOS was 1.1% cheaper on average. |
-| No account effect (Kruskal-Wallis, p = 0.52) | Wrong test. A same-route test finds a strong effect, but only on 17 June. |
-| "When prices split, the highest quote is +37%" (previous version of this file) | True only when pooling the days. 17 June: +97%. 18–19 June: +5%, not significant. |
-| "Accounts are priced differently for the same trip" (previous version of this file) | Holds only for 17 June. |
-| Range width is a new opacity signal | Not supported once fare level is controlled. |
-| ML R² = 0.76 | 0.29 when the same route can't appear in both training and testing. |
-
-## Notes on code and figures
-
-- The day-by-day and phone-pair numbers above come from checks not yet added to `src/pipeline.py`. They will be added in the next pipeline update.
-- `fig3_account_effect` and `fig4_main_result_min_vs_max` pool all three days, so they overstate the account and split effects. Don't use them in the paper as they are.
-- `fig1_divergence_overview`, `fig2_gap_magnitude` and `fig6_range_width` remain accurate.
+`src/supplementary.py` fits an XGBoost model of the fare and explains it with SHAP. With cross-validation that keeps each route entirely in training or testing, the model reaches R² = 0.29. Distance matters most, then hour, then whether the route's quotes split; the phone's OS barely matters (mean |SHAP| Rs 1). *(supplementary/figS1)*

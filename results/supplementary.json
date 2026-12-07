@@ -1,0 +1,22 @@
+{
+  "ml": {
+    "r2_grouped_by_route": 0.2926,
+    "mean_abs_shap_rs": {
+      "Distance": 129.48,
+      "Hour": 40.38,
+      "Split route": 27.91,
+      "Account": 10.85,
+      "iOS (vs Android)": 1.08
+    }
+  },
+  "range_width": {
+    "spearman_width_vs_fare": 0.946,
+    "width_pct_of_fare": {
+      "split": 39.44,
+      "other": 38.79
+    },
+    "mannwhitney_p": 0.6983,
+    "split_effect_pct_controlling_fare": 10.4,
+    "split_effect_p": 0.1303
+  }
+}
