@@ -1,5 +1,4 @@
-# Summer Research Internship, IIT-BHU 2025
-## Algorithmic Pricing Bias Detection in a Popular Ride-Hailing Platform
+# Algorithmic Pricing Bias Detection in a Popular Ride-Hailing Platform
 
 Aim of our research group was to do a ground-up investigation on the possible existence of dark patterns and algorithmic pricing bias (against iOS users) in a popular ride-hailing application in India.
 
@@ -34,7 +33,7 @@ figures/                     main figures (PNG + PDF); supplementary figures in 
 tables/                      result tables (CSV)
 results/results.json         every number reported in FINDINGS.md
 results/supplementary.json   numbers from the supplementary analyses
-docs/Final_Report_V1.docx    original internship report (2025)
+docs/Final_Report_V1.docx    original project report (2025)
 FINDINGS.md                  results in plain language
 ```
 
@@ -61,4 +60,4 @@ Both scripts rewrite their figures, tables and results. Seeds are fixed, so resu
 
 ## Team
 
-Aditya Bansal, Divyansh Garg, Aditya Sharma, Adit Lalwani, Shourya Tiwari, Ansh Bandi and Devansh Mittal, under the guidance of Dr. N.S. Rajput, Professor, Department of Electronics Engineering, IIT (BHU), Varanasi. Summer Training, 2025.
+Aditya Bansal, Divyansh Garg, Aditya Sharma, Adit Lalwani, Shourya Tiwari, Ansh Bandi and Devansh Mittal, under the guidance of Dr. N.S. Rajput, Professor, Department of Electronics Engineering, IIT (BHU), Varanasi.
