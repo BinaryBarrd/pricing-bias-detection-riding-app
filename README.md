@@ -60,4 +60,4 @@ Both scripts rewrite their figures, tables and results. Seeds are fixed, so resu
 
 ## Team
 
-Aditya Bansal, Divyansh Garg, Aditya Sharma, Adit Lalwani, Shourya Tiwari, Ansh Bandi and Devansh Mittal, under the guidance of Dr. N.S. Rajput, Professor, Department of Electronics Engineering, IIT (BHU), Varanasi.
+Devansh Mittal, Ansh Bandi, Shourya Tiwari, Aditya Bansal, Aditya Sharma, Adit Lalwani and Divyansh Garg, under the guidance of Dr. N.S. Rajput, Professor, Department of Electronics Engineering, IIT (BHU), Varanasi.
